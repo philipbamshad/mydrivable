@@ -1,6 +1,7 @@
 import { canTrack, onConsentChange, readChoice } from "@/lib/consent";
 
-export const META_PIXEL_ID = "1497377462266152";
+export { META_PIXEL_ID } from "@/lib/meta-pixel-id";
+import { META_PIXEL_ID } from "@/lib/meta-pixel-id";
 type Pixel = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
   queue: unknown[][];
@@ -17,7 +18,7 @@ let ready = false;
 let lastPage: string | null = null;
 
 /** Sends a standard event only after consent loaded the pixel; never pass personal data. */
-export function trackMetaEvent(name: string, params?: Record<string, string | number>, eventId?: string) {
+export function trackMetaEvent(name: string, params?: Record<string, string | number | boolean>, eventId?: string) {
   if (!ready || !window.fbq || readChoice("advertising") !== "granted") return false;
   if (eventId) window.fbq("track", name, params ?? {}, { eventID: eventId });
   else if (params) window.fbq("track", name, params);
@@ -67,4 +68,13 @@ export function startMetaPixel() {
   void sync();
   const unsubscribe = onConsentChange(() => { void sync(); });
   return () => { active = false; unsubscribe(); };
+}
+/** Browser-side technical context for a Conversions API copy of an event (no personal data). */
+export function metaBrowserContext() {
+  const read = (n: string) => document.cookie.split("; ").find((c) => c.startsWith(`${n}=`))?.slice(n.length + 1);
+  return { consent: readChoice("advertising") === "granted", fbp: read("_fbp"), fbc: read("_fbc"), sourceUrl: window.location.href.split("?")[0] };
+}
+
+export function newMetaEventId() {
+  return crypto.randomUUID();
 }

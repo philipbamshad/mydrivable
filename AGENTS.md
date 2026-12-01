@@ -45,3 +45,5 @@
 - Keep public demo completion/answers browser-local through the tested demo-results helper; every tab has an explicit completion screen, with no live AI or study writes.
 - Share authored marketing examples in ProductPreview; isolate its five-second rotation and manual-stop state from feature previews and study sessions.
 - Share tested limits/prices; retain legacy answer slots.
+
+- Send Meta CAPI copies only with advertising consent, sharing one event ID with the pixel (Purchase uses the Stripe session ID); technical fields only, never personal data.

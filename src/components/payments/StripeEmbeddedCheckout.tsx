@@ -4,6 +4,8 @@ import { createCheckoutSession } from "@/lib/payments.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { metaBrowserContext, newMetaEventId, trackMetaEvent } from "@/lib/meta-pixel";
+import { PRO_META } from "@/lib/meta-pixel-id";
 
 interface Props {
   priceId: string;
@@ -15,11 +17,15 @@ export function StripeEmbeddedCheckout({ priceId, returnUrl }: Props) {
   const [error, setError] = useState<string | null>(null);
   const fetchClientSecret = useCallback(async (): Promise<string> => {
     try {
+    const ctx = metaBrowserContext();
+    const meta = ctx.consent ? { eventId: newMetaEventId(), fbp: ctx.fbp, fbc: ctx.fbc, sourceUrl: ctx.sourceUrl } : undefined;
+    if (meta) trackMetaEvent("InitiateCheckout", { ...PRO_META }, meta.eventId);
     const result = await createSession({
       data: {
         priceId,
         returnUrl: returnUrl || `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
         environment: getStripeEnvironment(),
+        meta,
       },
     });
     if ("error" in result) throw new Error(result.error);

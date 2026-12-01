@@ -123,6 +123,17 @@ async function handleCheckoutSessionCompleted(session: any, env: StripeEnv) {
   );
   if (upgradeError) throw upgradeError;
 
+  // Server Purchase, deduplicated with the browser pixel by the checkout session ID.
+  // Sent only when the buyer granted advertising consent at checkout; no personal data.
+  if (session.metadata?.meta_consent === "granted") {
+    const { buildMetaEvent, sendMetaEvent } = await import("@/lib/meta-capi.server");
+    const { PRO_META } = await import("@/lib/meta-pixel-id");
+    const m = session.metadata;
+    await sendMetaEvent(buildMetaEvent("Purchase", session.id, {
+      ip: m.meta_ip, userAgent: m.meta_ua, fbp: m.meta_fbp, fbc: m.meta_fbc, sourceUrl: "https://mydrivable.com/checkout/return",
+    }, { ...PRO_META }, typeof session.created === "number" ? Math.max(session.created, Math.floor(Date.now() / 1000) - 6 * 86400) : undefined));
+  }
+
   // Fire the Pro Pass order confirmation email once the profile is upgraded.
   try {
     const stripe = createStripeClient(env);

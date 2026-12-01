@@ -53,8 +53,14 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       priceId: string;
       returnUrl: string;
       environment: StripeEnv;
+      meta?: { eventId: string; fbp?: string; fbc?: string; sourceUrl: string };
     }) => {
-      return z.object({ priceId: z.literal(PRO_PASS_PRICE_ID), returnUrl: z.string().url(), environment: z.enum(["sandbox", "live"]) }).parse(data);
+      const fb = z.string().max(200).regex(/^fb\.\d\.[\w.-]+$/).optional();
+      return z.object({
+        priceId: z.literal(PRO_PASS_PRICE_ID), returnUrl: z.string().url(), environment: z.enum(["sandbox", "live"]),
+        // Present only when the visitor granted advertising consent.
+        meta: z.object({ eventId: z.string().uuid(), fbp: fb, fbc: fb, sourceUrl: z.string().url().max(500) }).optional(),
+      }).parse(data);
     },
   )
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
@@ -79,6 +85,16 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         : stripePrice.product.id;
       const product = await stripe.products.retrieve(productId);
 
+      // Technical fields only (no personal data), kept so the webhook can send a consented Purchase.
+      const { getRequestHeader, getRequestIP } = await import("@tanstack/react-start/server");
+      const metaCtx = data.meta && {
+        ip: getRequestIP({ xForwardedFor: true }), userAgent: getRequestHeader("user-agent")?.slice(0, 450),
+        fbp: data.meta.fbp, fbc: data.meta.fbc, sourceUrl: data.meta.sourceUrl,
+      };
+      const metaMetadata: Record<string, string> = metaCtx ? Object.fromEntries(Object.entries({
+        meta_consent: "granted", meta_ip: metaCtx.ip, meta_ua: metaCtx.userAgent, meta_fbp: metaCtx.fbp, meta_fbc: metaCtx.fbc,
+      }).filter((e): e is [string, string] => typeof e[1] === "string")) : {};
+
       const params: Stripe.Checkout.SessionCreateParams & { managed_payments: { enabled: boolean } } = {
         line_items: [{ price: stripePrice.id, quantity: 1 }],
         mode: "payment",
@@ -89,11 +105,17 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
           userId,
           priceId: data.priceId,
           productId: product.metadata?.lovable_external_id || productId,
+          ...metaMetadata,
         },
         payment_intent_data: { description: product.name },
         managed_payments: { enabled: true },
       };
       const session = await stripe.checkout.sessions.create(params);
+      if (data.meta && metaCtx) {
+        const { buildMetaEvent, sendMetaEvent } = await import("@/lib/meta-capi.server");
+        const { PRO_META } = await import("@/lib/meta-pixel-id");
+        await sendMetaEvent(buildMetaEvent("InitiateCheckout", data.meta.eventId, metaCtx, { ...PRO_META }));
+      }
 
       return { clientSecret: session.client_secret ?? "" };
     } catch (error) {

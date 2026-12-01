@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { confirmCheckoutPayment } from "@/lib/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { trackMetaEvent } from "@/lib/meta-pixel";
+import { PRO_META } from "@/lib/meta-pixel-id";
 
 const PURCHASE_SENT_KEY = "drivable_meta_purchase_sent";
 
@@ -36,7 +37,7 @@ function CheckoutReturn() {
     const sendPurchase = () => {
       if (cancelled || alreadySent()) return;
       // Session ID doubles as Meta's eventID so retries are deduplicated.
-      if (trackMetaEvent("Purchase", { value: 24, currency: "USD" }, sessionId)) {
+      if (trackMetaEvent("Purchase", { ...PRO_META }, sessionId)) {
         const sent = (localStorage.getItem(PURCHASE_SENT_KEY) ?? "").split(",").filter(Boolean);
         localStorage.setItem(PURCHASE_SENT_KEY, [...sent, sessionId].slice(-20).join(","));
         return;

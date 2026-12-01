@@ -1,4 +1,6 @@
-import { trackMetaEvent } from "@/lib/meta-pixel";
+import { metaBrowserContext, newMetaEventId, trackMetaEvent } from "@/lib/meta-pixel";
+import { trackRegistrationServer } from "@/lib/meta.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
@@ -86,6 +88,7 @@ function AuthPage() {
     }
   };
 
+  const sendRegistration = useServerFn(trackRegistrationServer);
   const [mode, setMode] = useState<"sign-in" | "sign-up">(initialMode ?? "sign-in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -142,7 +145,13 @@ function AuthPage() {
           setLoading(false);
           return;
         }
-        trackMetaEvent("CompleteRegistration");
+        const meta = metaBrowserContext();
+        if (meta.consent) {
+          // One shared event ID lets Meta merge the browser and server copies.
+          const eventId = newMetaEventId();
+          trackMetaEvent("CompleteRegistration", { content_name: "signup", status: true }, eventId);
+          void sendRegistration({ data: { eventId, fbp: meta.fbp, fbc: meta.fbc, sourceUrl: meta.sourceUrl } }).catch(() => {});
+        }
         if (data.session) { goNext(); return; }
         setSignupSuccess(true);
         setLoading(false);
