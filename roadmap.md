@@ -1,3 +1,7 @@
+# Private Ads Dashboard
+- [x] Add owner-only `/app/ads` with live Meta journey metrics, 7/30/90-day ranges, daily chart, campaign results and clear attribution/empty states.
+- [x] Add an Admin-page link; enforce admin authorization in both route and server function; test calculations, owner/non-admin access, desktop/mobile and preview build. Live 7-day report, 30-day switch, refresh and 178 tests passed; no ad changes or publishing.
+
 # Checkout, teen-only prep and account-scoped Free limits
 - [ ] Checkout serialization is repaired and the $24 form loads; full purchase/Pro activation remains blocked by Stripe's external test form staying on Processing in two attempts (no failed app or Stripe HTTP responses).
 - [x] Use each state's under-18 permit format throughout; remove adult-only wording/questions and keep Coach on the active state for permit and road-test help.

@@ -47,3 +47,4 @@
 - Share tested limits/prices; retain legacy answer slots.
 
 - Send Meta CAPI copies only with advertising consent, sharing one event ID with the pixel (Purchase uses the Stripe session ID); technical fields only, never personal data.
+- Keep the private ads dashboard admin-only in both route and server authorization; use read-only connector-gateway reports, verified conversion goals, explicit unavailable states, and 15-minute query freshness without worker-global caching.

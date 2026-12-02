@@ -1,4 +1,5 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { BarChart3, ArrowUpRight } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -62,7 +63,14 @@ function AdminPage() {
     setBusy(true); setError(null);
     try { setResult(await run()); } catch (e) { setError(e instanceof Error ? e.message : "Job failed"); } finally { setBusy(false); }
   };
-  return <PageShell title="Admin">
+  return <PageShell title="Admin" headerClassName="pl-12 md:pl-0">
+    <Card className="mb-6 max-w-xl space-y-4 p-6">
+      <div className="flex items-start gap-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground"><BarChart3 className="h-5 w-5" /></span>
+        <div><h2 className="font-semibold">Ads Dashboard</h2><p className="mt-1 text-sm text-muted-foreground">See your private Meta ads journey from impressions to sign-ups and purchases.</p></div>
+      </div>
+      <Button asChild className="gap-2"><Link to="/app/ads" search={{ days: 7 }}>Open Ads Dashboard<ArrowUpRight className="h-4 w-4" /></Link></Button>
+    </Card>
     <Card className="mb-6 max-w-xl space-y-4 p-6">
       <h2 className="font-semibold">Waitlist</h2><p className="text-3xl font-bold tabular-nums">{count}</p>
       <Button disabled>Send launch email to waitlist</Button>
