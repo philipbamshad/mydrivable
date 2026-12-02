@@ -237,7 +237,7 @@ function Hero() {
             <Star key={i} className="size-3.5 shrink-0 fill-marketing-star text-marketing-star" aria-hidden="true" />
           ))}
         </span>
-        <p className="text-xs text-muted-foreground">“I highly recommend using this to study.” — Hudson P.</p>
+        <p className="text-xs text-muted-foreground">“Only thing I used to study for my permit test. Studied for a couple days and passed.” — Hudson P.</p>
       </div>
       <ProductPreview />
     </section>
@@ -314,44 +314,69 @@ function Features() {
 
 function Testimonials() {
   const ref = useReveal<HTMLElement>();
+  const reviews = [
+    {
+      name: "Hudson P.",
+      quote:
+        "Only thing I used to study for my permit test. Studied for a couple days and passed.",
+    },
+    {
+      name: "Ryan D.",
+      quote:
+        "This helped me a lot. Everything was super easy to use and I didn't need anything else. Passed first try.",
+    },
+    {
+      name: "Hannah B.",
+      quote:
+        "I passed using this. The tools are actually cool and really useful. I'd recommend it.",
+    },
+  ];
   return (
     <section
       ref={ref}
       aria-labelledby="testimonial-heading"
       className="marketing-lane-divider px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
     >
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-6xl">
         <h2 id="testimonial-heading" className="sr-only">
           What learners say
         </h2>
         <div className="text-center">
-          <p className="marketing-section-label">From a learner</p>
+          <p className="marketing-section-label">From learners</p>
         </div>
-        <figure className="reveal mt-8 rounded-[32px] border border-border/60 bg-card p-6 text-center shadow-[var(--marketing-shadow)] sm:mt-10 sm:p-12">
-          <div
-            className="flex items-center justify-center gap-1"
-            role="img"
-            aria-label="Rated 5 out of 5 stars"
-          >
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="size-4 shrink-0 fill-marketing-star text-marketing-star sm:size-5" aria-hidden="true" />
-            ))}
-          </div>
-          <blockquote className="mt-6 text-[19px] leading-relaxed text-card-foreground sm:mt-8 sm:text-[26px] sm:leading-[1.5]">
-            <span className="quote-serif mr-1 align-text-bottom text-4xl leading-none text-marketing-star/40 sm:text-5xl">
-              {"\u201C"}
-            </span>
-            The only way I studied for my permit test was using this website. I did not use anything else and studied with this for a couple of days, and I passed. I highly recommend using this to study, in my opinion it is the best way out there.
-            <span className="quote-serif ml-1 align-text-bottom text-4xl leading-none text-marketing-star/40 sm:text-5xl">
-              {"\u201D"}
-            </span>
-          </blockquote>
-          <figcaption className="mt-6 sm:mt-8">
-            <p className="font-semibold text-card-foreground">Hudson P.</p>
-            <p className="mt-1 text-sm text-muted-foreground">Passed his permit test</p>
-          </figcaption>
-        </figure>
-        <p className="mt-6 text-center text-xs text-muted-foreground">Individual results vary.</p>
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 md:grid-cols-3">
+          {reviews.map((review) => (
+            <figure
+              key={review.name}
+              className="reveal flex h-full flex-col rounded-[32px] border border-border/60 bg-card p-6 text-center shadow-[var(--marketing-shadow)] sm:p-8"
+            >
+              <div
+                className="flex items-center justify-center gap-1"
+                role="img"
+                aria-label="Rated 5 out of 5 stars"
+              >
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="size-4 shrink-0 fill-marketing-star text-marketing-star" aria-hidden="true" />
+                ))}
+              </div>
+              <blockquote className="mt-6 flex-1 text-[18px] leading-relaxed text-card-foreground sm:mt-8">
+                <span className="quote-serif mr-1 align-text-bottom text-3xl leading-none text-marketing-star/40">
+                  {"\u201C"}
+                </span>
+                {review.quote}
+                <span className="quote-serif ml-1 align-text-bottom text-3xl leading-none text-marketing-star/40">
+                  {"\u201D"}
+                </span>
+              </blockquote>
+              <figcaption className="mt-6 sm:mt-8">
+                <p className="font-semibold text-card-foreground">{review.name}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          Real reviews from Drivable users. Individual results vary.
+        </p>
       </div>
     </section>
   );
