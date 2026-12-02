@@ -237,7 +237,7 @@ function Hero() {
             <Star key={i} className="size-3.5 shrink-0 fill-marketing-star text-marketing-star" aria-hidden="true" />
           ))}
         </span>
-        <p className="text-xs text-muted-foreground">“Only thing I used to study for my permit test. Studied for a couple days and passed.” — Hudson P.</p>
+        <p className="text-xs text-muted-foreground">“Used Drivable for 15 mins a day on my way to school and passed. It was the only prep I did.” — Hudson P.</p>
       </div>
       <ProductPreview />
     </section>
@@ -318,7 +318,7 @@ function Testimonials() {
     {
       name: "Hudson P.",
       quote:
-        "Only thing I used to study for my permit test. Studied for a couple days and passed.",
+        "Used Drivable for 15 mins a day on my way to school and passed. It was the only prep I did.",
     },
     {
       name: "Ryan D.",
