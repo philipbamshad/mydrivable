@@ -345,33 +345,36 @@ function Testimonials() {
           <p className="marketing-section-label">From learners</p>
         </div>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 md:grid-cols-3">
-          {reviews.map((review) => (
-            <figure
+          {reviews.map((review, i) => (
+            <div
               key={review.name}
-              className="reveal flex h-full flex-col rounded-[32px] border border-border/60 bg-card p-6 text-center shadow-[var(--marketing-shadow)] sm:p-8"
+              className="review-card h-full"
+              style={{ "--review-delay": `${i * 100}ms` } as React.CSSProperties}
             >
-              <div
-                className="flex items-center justify-center gap-1"
-                role="img"
-                aria-label="Rated 5 out of 5 stars"
-              >
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="size-4 shrink-0 fill-marketing-star text-marketing-star" aria-hidden="true" />
-                ))}
-              </div>
-              <blockquote className="mt-6 flex-1 text-[18px] leading-relaxed text-card-foreground sm:mt-8">
-                <span className="quote-serif mr-1 align-text-bottom text-3xl leading-none text-marketing-star/40">
-                  {"\u201C"}
-                </span>
-                {review.quote}
-                <span className="quote-serif ml-1 align-text-bottom text-3xl leading-none text-marketing-star/40">
-                  {"\u201D"}
-                </span>
-              </blockquote>
-              <figcaption className="mt-6 sm:mt-8">
-                <p className="font-semibold text-card-foreground">{review.name}</p>
-              </figcaption>
-            </figure>
+              <figure className="review-card-body flex h-full flex-col rounded-[32px] border border-border/60 bg-card p-6 text-center shadow-[var(--marketing-shadow)] sm:p-8">
+                <div
+                  className="review-stars flex items-center justify-center gap-1"
+                  role="img"
+                  aria-label="Rated 5 out of 5 stars"
+                >
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <Star key={s} className="size-4 shrink-0 fill-marketing-star text-marketing-star" aria-hidden="true" />
+                  ))}
+                </div>
+                <blockquote className="mt-6 flex-1 text-[18px] leading-relaxed text-card-foreground sm:mt-8">
+                  <span className="quote-serif mr-1 align-text-bottom text-3xl leading-none text-marketing-star/40">
+                    {"\u201C"}
+                  </span>
+                  {review.quote}
+                  <span className="quote-serif ml-1 align-text-bottom text-3xl leading-none text-marketing-star/40">
+                    {"\u201D"}
+                  </span>
+                </blockquote>
+                <figcaption className="mt-6 sm:mt-8">
+                  <p className="font-semibold text-card-foreground">{review.name}</p>
+                </figcaption>
+              </figure>
+            </div>
           ))}
         </div>
         <p className="mt-6 text-center text-xs text-muted-foreground">

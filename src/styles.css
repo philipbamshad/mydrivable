@@ -87,6 +87,7 @@
   --marketing-red: #dc2626;
   --marketing-star: #F59E0B;
   --marketing-shadow: 0 18px 40px -24px rgb(15 23 42 / 0.3);
+  --marketing-shadow-hover: 0 26px 54px -26px rgb(15 23 42 / 0.38);
   --radius: 0.75rem;
   --progress-blue: #2563eb;
   --progress-text: var(--progress-blue);
@@ -969,4 +970,46 @@
 @media (prefers-reduced-motion: reduce) {
   .marketing-right-turn-preview .marketing-preview-signal-glow { animation: none; opacity: 0.4; }
   .marketing-right-turn-preview .marketing-preview-signal-arrow { animation: none; opacity: 1; }
+}
+
+/* ===== Homepage review cards: staggered entrance, hover lift, star fade ===== */
+.review-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease-out var(--review-delay, 0ms),
+    transform 0.5s ease-out var(--review-delay, 0ms);
+}
+[data-revealed="true"] .review-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+.review-card .review-stars {
+  opacity: 0;
+  transition: opacity 0.4s ease-out calc(var(--review-delay, 0ms) + 0.3s);
+}
+[data-revealed="true"] .review-card .review-stars {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .review-card-body {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .review-card-body:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--marketing-shadow-hover);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-card,
+  .review-card .review-stars {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .review-card-body,
+  .review-card-body:hover {
+    transform: none;
+    transition: none;
+  }
 }
