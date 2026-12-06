@@ -1,3 +1,10 @@
+# Sign-up attribution and server registration
+- [x] Capture UTM campaign parameters and consent-permitted Meta click identifiers across pages.
+- [x] Save server-verified signup attribution and send deduplicated CompleteRegistration through Meta CAPI for email and Google signups.
+- [x] Add an admin-only signup attribution list and focused privacy/deduplication tests.
+- [x] Verify real email signup in both consent states with matching browser/server IDs, owner/non-admin access, desktop/mobile, cleanup and all 187 tests; declined-consent sends remain blocked.
+- [ ] Google signup and Events Manager deduplication receipt remain externally unverified; use a new Google account and a Meta test event code for those checks.
+
 # Private Ads Dashboard
 - [x] Add owner-only `/app/ads` with live Meta journey metrics, 7/30/90-day ranges, daily chart, campaign results and clear attribution/empty states.
 - [x] Add an Admin-page link; enforce admin authorization in both route and server function; test calculations, owner/non-admin access, desktop/mobile and preview build. Live 7-day report, 30-day switch, refresh and 178 tests passed; no ad changes or publishing.

@@ -1,6 +1,8 @@
 import { CookieConsent } from "@/components/CookieConsent";
 import { consentBootstrap } from "@/lib/consent-bootstrap";
 import { startMetaPixel, trackMetaPageView } from "@/lib/meta-pixel";
+import { captureSignupAttribution } from "@/lib/signup-attribution";
+import { onConsentChange } from "@/lib/consent";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -138,6 +140,10 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => startMetaPixel(), []);
+  useEffect(() => {
+    captureSignupAttribution();
+    return onConsentChange(captureSignupAttribution);
+  }, []);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => { trackMetaPageView(pathname); }, [pathname]);
 

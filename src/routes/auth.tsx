@@ -1,5 +1,12 @@
 import { metaBrowserContext, newMetaEventId, trackMetaEvent } from "@/lib/meta-pixel";
-import { trackRegistrationServer } from "@/lib/meta.functions";
+import { completeRegistrationServer, trackRegistrationServer } from "@/lib/meta.functions";
+import {
+  clearPendingRegistration,
+  getSignupAttribution,
+  marketingConsentGrantedAt,
+  readPendingRegistration,
+  savePendingRegistration,
+} from "@/lib/signup-attribution";
 import { useServerFn } from "@tanstack/react-start";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -77,6 +84,22 @@ function friendlyAuthError(message: string, mode: "sign-in" | "sign-up"): string
   return message || "Something went wrong. Try again.";
 }
 
+function registrationPayload(eventId: string) {
+  const meta = metaBrowserContext();
+  return {
+    meta,
+    data: {
+      eventId,
+      attribution: getSignupAttribution(),
+      ...(meta.fbp ? { fbp: meta.fbp } : {}),
+      ...(meta.fbc ? { fbc: meta.fbc } : {}),
+      sourceUrl: meta.sourceUrl,
+      marketingConsent: meta.consent,
+      consentGrantedAt: marketingConsentGrantedAt(),
+    },
+  };
+}
+
 function AuthPage() {
   const navigate = useNavigate();
   const { next, mode: initialMode } = Route.useSearch();
@@ -89,6 +112,7 @@ function AuthPage() {
   };
 
   const sendRegistration = useServerFn(trackRegistrationServer);
+  const completeRegistration = useServerFn(completeRegistrationServer);
   const [mode, setMode] = useState<"sign-in" | "sign-up">(initialMode ?? "sign-in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -101,9 +125,29 @@ function AuthPage() {
 
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) goNext();
-    });
+    let active = true;
+    void (async () => {
+      const { data } = await supabase.auth.getUser();
+      const user = data.user;
+      if (!user) return;
+      const pending = readPendingRegistration();
+      if (pending && (!pending.userId || pending.userId === user.id)) {
+        const { meta, data: payload } = registrationPayload(pending.eventId);
+        try {
+          const result = await completeRegistration({ data: payload });
+          if (result.registered) {
+            if (meta.consent && result.browserEvent) {
+              trackMetaEvent("CompleteRegistration", { content_name: "signup", status: true }, pending.eventId);
+            }
+            clearPendingRegistration();
+          }
+        } catch {
+          // Account access continues; a later auth visit can retry the same event ID.
+        }
+      }
+      if (active) goNext();
+    })();
+    return () => { active = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -128,10 +172,15 @@ function AuthPage() {
     try {
       if (mode === "sign-up") {
         const returnTo = next ?? "/app";
+        const eventId = newMetaEventId();
+        const attribution = getSignupAttribution();
         const { data, error } = await supabase.auth.signUp({
           email: parsed.data.email,
           password: parsed.data.password,
-          options: { emailRedirectTo: `${window.location.origin}/auth?next=${encodeURIComponent(returnTo)}` },
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth?next=${encodeURIComponent(returnTo)}`,
+            data: { signup_event_id: eventId, signup_attribution: attribution },
+          },
         });
         if (error) throw error;
         // Supabase returns a user with an empty identities array when the
@@ -145,12 +194,23 @@ function AuthPage() {
           setLoading(false);
           return;
         }
-        const meta = metaBrowserContext();
-        if (meta.consent) {
-          // One shared event ID lets Meta merge the browser and server copies.
-          const eventId = newMetaEventId();
+        if (!data.user) throw new Error("Account creation did not return a user. Please try again.");
+        savePendingRegistration({ eventId, userId: data.user.id, createdAt: data.user.created_at });
+        const { meta, data: payload } = registrationPayload(eventId);
+        let browserEvent = meta.consent;
+        try {
+          const result = await sendRegistration({
+            data: { ...payload, userId: data.user.id, createdAt: data.user.created_at },
+          });
+          if (result.registered) {
+            browserEvent = meta.consent && result.browserEvent;
+            clearPendingRegistration();
+          }
+        } catch {
+          // The account exists; the authenticated callback can retry this event ID.
+        }
+        if (browserEvent) {
           trackMetaEvent("CompleteRegistration", { content_name: "signup", status: true }, eventId);
-          void sendRegistration({ data: { eventId, fbp: meta.fbp, fbc: meta.fbc, sourceUrl: meta.sourceUrl } }).catch(() => {});
         }
         if (data.session) { goNext(); return; }
         setSignupSuccess(true);
@@ -182,6 +242,8 @@ function AuthPage() {
   const handleOAuth = async (provider: "google") => {
     setLoading(true);
     try {
+      const pending = readPendingRegistration();
+      savePendingRegistration({ eventId: pending?.eventId ?? newMetaEventId(), userId: null, createdAt: null });
       // Preserve `next` (e.g. the OAuth consent URL) through the provider
       // redirect by pointing the callback back at /auth?next=..., which then
       // consumes `next` after the session hydrates.

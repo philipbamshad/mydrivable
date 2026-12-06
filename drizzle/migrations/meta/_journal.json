@@ -113,6 +113,20 @@
       "when": 1795747457858,
       "tag": "0015_free_coach_three_daily_and_study_sizes",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796521519728,
+      "tag": "0016_add_signup_attribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796521530614,
+      "tag": "0017_fix_signup_attribution_guard",
+      "breakpoints": true
     }
   ]
 }

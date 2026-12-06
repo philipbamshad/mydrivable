@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getAdminStatus, getWaitlistCount, runReminderJobNow, sendTestEmails } from "@/lib/email-prefs.functions";
+import { getSignupAttributions } from "@/lib/signup-attribution.functions";
 import { PageShell } from "@/components/dashboard/PageShell";
 import type { ReminderRun } from "@/lib/reminders.server";
 
@@ -22,7 +23,10 @@ export const Route = createFileRoute("/_authenticated/app/admin")({
     const { admin } = await getAdminStatus();
     if (!admin) throw redirect({ to: "/app" });
   },
-  loader: () => getWaitlistCount(),
+  loader: async () => {
+    const [{ count }, { signups }] = await Promise.all([getWaitlistCount(), getSignupAttributions()]);
+    return { count, signups };
+  },
   component: AdminPage,
 });
 
@@ -54,7 +58,7 @@ function EmailTestsCard() {
 }
 
 function AdminPage() {
-  const { count } = Route.useLoaderData();
+  const { count, signups } = Route.useLoaderData();
   const run = useServerFn(runReminderJobNow);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ReminderRun | null>(null);
@@ -70,6 +74,38 @@ function AdminPage() {
         <div><h2 className="font-semibold">Ads Dashboard</h2><p className="mt-1 text-sm text-muted-foreground">See your private Meta ads journey from impressions to sign-ups and purchases.</p></div>
       </div>
       <Button asChild className="gap-2"><Link to="/app/ads" search={{ days: 7 }}>Open Ads Dashboard<ArrowUpRight className="h-4 w-4" /></Link></Button>
+    </Card>
+    <Card className="mb-6 max-w-5xl space-y-4 p-6">
+      <div>
+        <h2 className="font-semibold">Signup attribution</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Latest 100 new accounts. Ad content identifies which creative brought each signup.</p>
+      </div>
+      {signups.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No attributed signups recorded yet.</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[900px] border-collapse text-left text-sm">
+            <thead><tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
+              <th className="px-3 py-2 font-medium">Signed up</th>
+              <th className="px-3 py-2 font-medium">User</th>
+              <th className="px-3 py-2 font-medium">Source / medium</th>
+              <th className="px-3 py-2 font-medium">Campaign</th>
+              <th className="px-3 py-2 font-medium">Ad content</th>
+              <th className="px-3 py-2 font-medium">Click ID</th>
+            </tr></thead>
+            <tbody>{signups.map((signup) => (
+              <tr key={signup.userId} className="border-b border-border/60 last:border-0">
+                <td className="whitespace-nowrap px-3 py-3 text-muted-foreground">{new Date(signup.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
+                <td className="max-w-52 truncate px-3 py-3" title={signup.email ?? signup.userId}>{signup.email ?? `Account ${signup.userId.slice(0, 8)}`}</td>
+                <td className="px-3 py-3">{[signup.source, signup.medium].filter(Boolean).join(" / ") || "Direct / unknown"}</td>
+                <td className="px-3 py-3">{signup.campaign || "—"}</td>
+                <td className="px-3 py-3 font-medium">{signup.content || "—"}</td>
+                <td className="max-w-40 truncate px-3 py-3 text-xs text-muted-foreground" title={signup.fbclid ?? undefined}>{signup.fbclid || "—"}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
     </Card>
     <Card className="mb-6 max-w-xl space-y-4 p-6">
       <h2 className="font-semibold">Waitlist</h2><p className="text-3xl font-bold tabular-nums">{count}</p>

@@ -19,6 +19,7 @@ export type Database = {
           used: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           used?: number
           user_id: string
@@ -35,6 +36,7 @@ export type Database = {
           used: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           local_day: string
           used?: number
@@ -52,6 +54,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -68,6 +71,7 @@ export type Database = {
           email: string
           note: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -85,6 +89,7 @@ export type Database = {
           name: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           name: string
           token?: string
@@ -110,6 +115,7 @@ export type Database = {
           supervisor_approved: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conditions?: string | null
           created_at?: string
@@ -151,6 +157,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -183,6 +190,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -211,6 +219,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -231,21 +240,22 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           thread_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          parts: Json
+          parts: NonNullable<Json>
           role: string
           thread_id: string
         }
         Update: {
           created_at?: string
           id?: string
-          parts?: Json
+          parts?: NonNullable<Json>
           role?: string
           thread_id?: string
         }
@@ -267,6 +277,7 @@ export type Database = {
           state: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -285,29 +296,30 @@ export type Database = {
       }
       study_attempts: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           average_reaction: number | null
           completed: boolean
           created_at: string
           feature: string
           free_slot: boolean
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           score: number | null
           state: string
           updated_at: string
           user_id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           average_reaction?: number | null
           completed?: boolean
           created_at?: string
           feature: string
           free_slot: boolean
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           score?: number | null
           state: string
           updated_at?: string
@@ -315,14 +327,14 @@ export type Database = {
           version?: number
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           average_reaction?: number | null
           completed?: boolean
           created_at?: string
           feature?: string
           free_slot?: boolean
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           score?: number | null
           state?: string
           updated_at?: string
@@ -347,6 +359,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string
@@ -387,6 +400,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -407,16 +421,17 @@ export type Database = {
         Row: {
           best_score: number | null
           last_score: number | null
-          questions: Json
+          questions: NonNullable<Json>
           state: string
           topic: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           best_score?: number | null
           last_score?: number | null
-          questions?: Json
+          questions?: NonNullable<Json>
           state: string
           topic: string
           updated_at?: string
@@ -425,7 +440,7 @@ export type Database = {
         Update: {
           best_score?: number | null
           last_score?: number | null
-          questions?: Json
+          questions?: NonNullable<Json>
           state?: string
           topic?: string
           updated_at?: string
@@ -442,6 +457,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -464,14 +480,24 @@ export type Database = {
         Row: {
           active_state: string
           created_at: string
-          daily_done: Json
+          daily_done: NonNullable<Json>
           daily_done_date: string | null
           email_reminders: boolean
-          free_usage: Json
+          free_usage: NonNullable<Json>
           onboarding_completed_at: string | null
           reminder_1d_sent_for_date: string | null
           reminder_7d_sent_for_date: string | null
-          skill_mastery: Json
+          signup_consent_granted_at: string | null
+          signup_created_at: string | null
+          signup_event_id: string | null
+          signup_event_sent_at: string | null
+          signup_event_status: string
+          signup_fbclid: string | null
+          signup_utm_campaign: string | null
+          signup_utm_content: string | null
+          signup_utm_medium: string | null
+          signup_utm_source: string | null
+          skill_mastery: NonNullable<Json>
           target_date: string | null
           theme: string
           timezone: string
@@ -480,17 +506,28 @@ export type Database = {
           user_id: string
           welcome_email_sent_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active_state?: string
           created_at?: string
-          daily_done?: Json
+          daily_done?: NonNullable<Json>
           daily_done_date?: string | null
           email_reminders?: boolean
-          free_usage?: Json
+          free_usage?: NonNullable<Json>
           onboarding_completed_at?: string | null
           reminder_1d_sent_for_date?: string | null
           reminder_7d_sent_for_date?: string | null
-          skill_mastery?: Json
+          signup_consent_granted_at?: string | null
+          signup_created_at?: string | null
+          signup_event_id?: string | null
+          signup_event_sent_at?: string | null
+          signup_event_status?: string
+          signup_fbclid?: string | null
+          signup_utm_campaign?: string | null
+          signup_utm_content?: string | null
+          signup_utm_medium?: string | null
+          signup_utm_source?: string | null
+          skill_mastery?: NonNullable<Json>
           target_date?: string | null
           theme?: string
           timezone?: string
@@ -502,14 +539,24 @@ export type Database = {
         Update: {
           active_state?: string
           created_at?: string
-          daily_done?: Json
+          daily_done?: NonNullable<Json>
           daily_done_date?: string | null
           email_reminders?: boolean
-          free_usage?: Json
+          free_usage?: NonNullable<Json>
           onboarding_completed_at?: string | null
           reminder_1d_sent_for_date?: string | null
           reminder_7d_sent_for_date?: string | null
-          skill_mastery?: Json
+          signup_consent_granted_at?: string | null
+          signup_created_at?: string | null
+          signup_event_id?: string | null
+          signup_event_sent_at?: string | null
+          signup_event_status?: string
+          signup_fbclid?: string | null
+          signup_utm_campaign?: string | null
+          signup_utm_content?: string | null
+          signup_utm_medium?: string | null
+          signup_utm_source?: string | null
+          skill_mastery?: NonNullable<Json>
           target_date?: string | null
           theme?: string
           timezone?: string
@@ -526,6 +573,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -544,6 +592,7 @@ export type Database = {
           submissions: number
           visitor_hash: string
         }
+        ComputedFields: never
         Insert: {
           started_at?: string
           submissions?: number
@@ -574,14 +623,14 @@ export type Database = {
           p_version: number
         }
         Returns: {
-          answers: Json
+          answers: NonNullable<Json>
           average_reaction: number | null
           completed: boolean
           created_at: string
           feature: string
           free_slot: boolean
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           score: number | null
           state: string
           updated_at: string
@@ -595,13 +644,25 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      consume_ai_coach_credit: { Args: never; Returns: number }
-      consume_daily_coach_credit: { Args: never; Returns: number }
-      delete_own_app_data: { Args: never; Returns: undefined }
-      get_daily_coach_used: { Args: never; Returns: number }
+      consume_ai_coach_credit: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      consume_daily_coach_credit: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      delete_own_app_data: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      get_daily_coach_used: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       has_pro_access: { Args: { p_user: string }; Returns: boolean }
-      is_admin: { Args: never; Returns: boolean }
-      is_allowlisted: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_allowlisted: { Args: Record<PropertyKey, never>; Returns: boolean }
       join_waitlist_checked: {
         Args: { p_email: string; p_visitor_hash: string }
         Returns: {
@@ -622,14 +683,14 @@ export type Database = {
           p_user: string
         }
         Returns: {
-          answers: Json
+          answers: NonNullable<Json>
           average_reaction: number | null
           completed: boolean
           created_at: string
           feature: string
           free_slot: boolean
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           score: number | null
           state: string
           updated_at: string
