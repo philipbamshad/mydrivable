@@ -10,7 +10,6 @@ import {
   Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BetaBadge } from "@/components/marketing/BetaBadge";
 import { SimulationPreview } from "@/components/marketing/SimulationPreview";
 import { ProductPreview, PracticePreview, CoachPreview } from "@/components/marketing/ProductPreview";
 import { DEMO_SIGNS } from "@/lib/demo";
@@ -305,7 +304,7 @@ function Features() {
           {f.visual==="quizzes" && <div className="exam-road-visual flex w-full max-w-[340px] items-center gap-4 rounded-lg bg-card p-5 shadow-sm">{roadSign && <SignVisual s={roadSign} size={100} />}<div><p className="text-sm font-semibold">Signs &amp; Markings</p><p className="mt-2 text-xs text-muted-foreground">Recognize the sign.<br />Know the next move.</p><span className="mt-3 inline-block rounded-full bg-marketing-amber/10 px-2 py-1 text-xs font-medium text-marketing-amber">Road signs</span></div></div>}
           {f.visual==="driving" && <div className="w-full max-w-[340px]"><SimulationPreview /></div>}
         </div>
-        <div className="flex flex-1 flex-col px-4 pb-4 pt-6 sm:px-6 sm:pb-6"><h3 className="font-display text-2xl font-semibold lg:text-[28px]">{f.title}{f.visual==="driving" && <span className="ml-2"><BetaBadge /></span>}</h3><p className="mt-4 text-base leading-relaxed text-muted-foreground lg:text-lg">{f.body}</p><Button asChild variant="link" className="mt-auto h-auto justify-start px-0 pb-0 pt-6 text-primary"><Link to="/auth" search={{mode:"sign-up"}}>Start practicing<ArrowRight className="size-4" /></Link></Button></div>
+        <div className="flex flex-1 flex-col px-4 pb-4 pt-6 sm:px-6 sm:pb-6"><h3 className="font-display text-2xl font-semibold lg:text-[28px]">{f.title}</h3><p className="mt-4 text-base leading-relaxed text-muted-foreground lg:text-lg">{f.body}</p><Button asChild variant="link" className="mt-auto h-auto justify-start px-0 pb-0 pt-6 text-primary"><Link to="/auth" search={{mode:"sign-up"}}>Start practicing<ArrowRight className="size-4" /></Link></Button></div>
       </div>)}
     </div>
   </section>;
@@ -326,7 +325,7 @@ function Testimonials() {
         "This helped me a lot. Everything was super easy to use and I didn't need anything else. Passed first try.",
     },
     {
-      name: "Hannah B.",
+      name: "Julian S.",
       quote:
         "I passed using this. The tools are actually cool and really useful. I'd recommend it.",
     },
@@ -392,7 +391,7 @@ function Pricing() {
     "Unlimited full-length mock exams",
     "Review every missed question",
     "Unlimited AI Coach",
-    "Unlimited Driving Test Sim (Beta)",
+    "Unlimited Driving Test Sim",
     "Study plan for your test date",
     "All 50 states",
     "Pay once, use forever, no recurring fees",
@@ -401,7 +400,7 @@ function Pricing() {
     "1 quiz per topic",
     "1 sample exam",
     "3 AI Coach questions a day",
-    "1 driving sim run (Beta)",
+    "1 driving sim run",
   ];
 
   return <section id="pricing" className="marketing-pricing-band marketing-lane-divider px-4 py-16 sm:px-6 sm:py-20">

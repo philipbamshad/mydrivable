@@ -8,6 +8,16 @@ import pedestrianCrosswalk from "@/assets/pedestrian-crosswalk-wide.webm.asset.j
 import flashingRedLight from "@/assets/flashing-red-light-wide.webm.asset.json";
 import leftTurnSolidGreen from "@/assets/left-turn-solid-green-wide.webm.asset.json";
 import noTurnOnRed from "@/assets/no-turn-on-red-wide.webm.asset.json";
+import flashingYellowArrow from "@/assets/sim-flashing-yellow-arrow.webm.asset.json";
+import schoolBus from "@/assets/sim-school-bus.webm.asset.json";
+import crossingGuard from "@/assets/sim-school-zone-crossing-guard.webm.asset.json";
+import darkSignal from "@/assets/sim-dark-traffic-signal.webm.asset.json";
+import yellowFarBack from "@/assets/sim-yellow-light-far-back.webm.asset.json";
+import bikeLane from "@/assets/sim-bicyclist-bike-lane.webm.asset.json";
+import pedestrianEntering from "@/assets/sim-pedestrian-crosswalk.webm.asset.json";
+import blockedIntersection from "@/assets/sim-blocked-intersection.webm.asset.json";
+import roundabout from "@/assets/sim-roundabout.webm.asset.json";
+import ambulanceBehind from "@/assets/sim-ambulance-behind.webm.asset.json";
 import type { SimulationClip } from "./simulation-session";
 
 const actions = [
@@ -109,5 +119,96 @@ export const SIMULATION_CLIPS: SimulationClip[] = [
     correctAction: "stop",
     steps: ["stop"],
     explanation: "Right turns on red are normally allowed after a full stop, but this sign prohibits it. Stop at the limit line and wait for a green light before turning.",
+  },
+  // Clips below end at the decision moment: pauseAt equals the clip length, so the final frame is held.
+  {
+    id: "sim-flashing-yellow-arrow", videoUrl: flashingYellowArrow.url, pauseAt: 1.6,
+    title: "Left turn on flashing yellow arrow", intent: "Turning left", intentIcon: "left",
+    subtitle: "Turning left · flashing yellow arrow",
+    actions,
+    correctAction: "yield",
+    steps: ["yield"],
+    explanation: "A flashing yellow arrow isn't protected. Yield to oncoming traffic and pedestrians, then turn when there's a safe gap.",
+  },
+  {
+    id: "sim-school-bus", videoUrl: schoolBus.url, pauseAt: 4.0,
+    title: "Stopped school bus", intent: "Going straight", intentIcon: "go",
+    subtitle: "Going straight · school bus with flashing red lights",
+    actions,
+    correctAction: "stop",
+    steps: ["stop"],
+    explanation: "Stop for a school bus with flashing red lights and stop arm out, and stay stopped until the lights stop flashing.",
+  },
+  {
+    id: "sim-school-zone-crossing-guard", videoUrl: crossingGuard.url, pauseAt: 3.6,
+    title: "School crossing guard", intent: "Going straight", intentIcon: "go",
+    subtitle: "Going straight · crossing guard with stop sign",
+    actions,
+    correctAction: "stop",
+    steps: ["stop"],
+    explanation: "Obey the crossing guard. Stop before the crosswalk and wait until the guard and all children are out of the road.",
+  },
+  {
+    id: "sim-roundabout", videoUrl: roundabout.url, pauseAt: 2.2,
+    title: "Entering a roundabout", intent: "Going straight", intentIcon: "go",
+    subtitle: "Going straight · entering roundabout",
+    actions,
+    correctAction: "yield",
+    steps: ["yield"],
+    explanation: "Traffic already in the roundabout has the right-of-way. Yield at the line and enter when there's a safe gap.",
+  },
+  {
+    id: "sim-ambulance-behind", videoUrl: ambulanceBehind.url, pauseAt: 3.0,
+    title: "Ambulance approaching", intent: "Going straight", intentIcon: "go",
+    subtitle: "Going straight · ambulance with lights behind you",
+    actions,
+    correctAction: "yield",
+    steps: ["yield"],
+    explanation: "Yield to emergency vehicles. Pull to the right edge of the road and stop until the ambulance has passed.",
+  },
+  {
+    id: "sim-dark-traffic-signal", videoUrl: darkSignal.url, pauseAt: 1.5,
+    title: "Traffic lights out", intent: "Going straight", intentIcon: "go",
+    subtitle: "Going straight · traffic lights not working",
+    actions,
+    correctAction: "stop",
+    steps: ["stop"],
+    explanation: "When signals are dark, treat the intersection as an all-way stop. Stop completely, then go when it's your turn.",
+  },
+  {
+    id: "sim-yellow-light-far-back", videoUrl: yellowFarBack.url, pauseAt: 1.7,
+    title: "Yellow light ahead", intent: "Going straight", intentIcon: "go",
+    subtitle: "Going straight · light turns yellow, far from intersection",
+    actions,
+    correctAction: "stop",
+    steps: ["stop"],
+    explanation: "A yellow light means red is coming. You're far back, so slow down and stop smoothly at the limit line.",
+  },
+  {
+    id: "sim-bicyclist-bike-lane", videoUrl: bikeLane.url, pauseAt: 2.0,
+    title: "Right turn across a bike lane", intent: "Turning right", intentIcon: "right",
+    subtitle: "Turning right · cyclist in bike lane",
+    actions,
+    correctAction: "yield",
+    steps: ["yield"],
+    explanation: "Never turn across a cyclist. Let them pass, check your blind spot, then merge into the bike lane and turn.",
+  },
+  {
+    id: "sim-pedestrian-crosswalk", videoUrl: pedestrianEntering.url, pauseAt: 4.0,
+    title: "Pedestrian in crosswalk", intent: "Going straight", intentIcon: "go",
+    subtitle: "Going straight · pedestrian entering crosswalk",
+    actions,
+    correctAction: "stop",
+    steps: ["stop"],
+    explanation: "Pedestrians in a crosswalk have the right-of-way, even with no signal. Stop and let them cross completely.",
+  },
+  {
+    id: "sim-blocked-intersection", videoUrl: blockedIntersection.url, pauseAt: 2.5,
+    title: "Green light, no room", intent: "Going straight", intentIcon: "go",
+    subtitle: "Going straight · green light, traffic backed up",
+    actions,
+    correctAction: "stop",
+    steps: ["stop"],
+    explanation: "Don't enter an intersection unless you can fully clear it, even on green. Wait behind the line until there's room.",
   },
 ];

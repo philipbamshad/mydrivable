@@ -11,6 +11,16 @@ describe("simulation session rules", () => {
       "left-turn-solid-green",
       "flashing-red-light",
       "no-turn-on-red",
+      "sim-flashing-yellow-arrow",
+      "sim-school-bus",
+      "sim-school-zone-crossing-guard",
+      "sim-roundabout",
+      "sim-ambulance-behind",
+      "sim-dark-traffic-signal",
+      "sim-yellow-light-far-back",
+      "sim-bicyclist-bike-lane",
+      "sim-pedestrian-crosswalk",
+      "sim-blocked-intersection",
     ]);
   });
 
@@ -46,7 +56,7 @@ describe("simulation session rules", () => {
   });
 
   it("uses the requested freeze points", () => {
-    expect(SIMULATION_CLIPS.map((clip) => clip.pauseAt)).toEqual([3.5, 1.5, 2, 4.5, 4.5, 1.5, 1.0, 0.75, 1.3, 3]);
+    expect(SIMULATION_CLIPS.map((clip) => clip.pauseAt)).toEqual([3.5, 1.5, 2, 4.5, 4.5, 1.5, 1.0, 0.75, 1.3, 3, 1.6, 4.0, 3.6, 2.2, 3.0, 1.5, 1.7, 2.0, 4.0, 2.5]);
   });
 
   it.each([
@@ -82,6 +92,16 @@ describe("simulation session rules", () => {
     ["left-turn-solid-green", ["yield"]],
     ["flashing-red-light", ["stop", "go"]],
     ["no-turn-on-red", ["stop"]],
+    ["sim-flashing-yellow-arrow", ["yield"]],
+    ["sim-school-bus", ["stop"]],
+    ["sim-school-zone-crossing-guard", ["stop"]],
+    ["sim-roundabout", ["yield"]],
+    ["sim-ambulance-behind", ["yield"]],
+    ["sim-dark-traffic-signal", ["stop"]],
+    ["sim-yellow-light-far-back", ["stop"]],
+    ["sim-bicyclist-bike-lane", ["yield"]],
+    ["sim-pedestrian-crosswalk", ["stop"]],
+    ["sim-blocked-intersection", ["stop"]],
   ])("uses the required steps for %s", (id, steps) => {
     expect(SIMULATION_CLIPS.find(clip => clip.id === id)?.steps).toEqual(steps);
   });

@@ -935,7 +935,6 @@
 .marketing-pro-card { background: var(--marketing-navy); color: var(--marketing-white); border-color: color-mix(in srgb, var(--marketing-white) 35%, transparent); }
 .marketing-band-serif { color: var(--rose-soft); }
 .marketing-pricing-band .text-primary { color: var(--rose-soft); }
-.marketing-pro-card .beta-label { color: var(--marketing-white); border-color: color-mix(in srgb, var(--marketing-white) 30%, transparent); background: color-mix(in srgb, var(--marketing-white) 10%, transparent); }
 .marketing-left-turn-preview {
   --preview-signal-amber: #F59E0B;
   --preview-signal-gradient: linear-gradient(to right, var(--preview-signal-amber), transparent 15%);

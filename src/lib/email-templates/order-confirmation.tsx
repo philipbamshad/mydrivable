@@ -8,7 +8,7 @@ const UNLOCKED = [
   'Unlimited full-length state-specific Mock Permit Exams',
   'Unlimited AI Coach chat synced to your DMV handbook',
   'Unlimited practice in all 4 Permit Test Hub topics, including Review missed questions',
-  'Unlimited Driving Test Sim (Beta)',
+  'Unlimited Driving Test Sim',
   'Study plan for your test date',
   'All 50 states',
 ]

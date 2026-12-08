@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { BetaBadge } from '@/components/marketing/BetaBadge';
 import { CoachChat, DEMO_CARD, DEMO_TAB, DEMO_TAB_LIST, QuestionCard, ScenarioPlayer } from '@/components/demo/DemoPlayers';
 import { DEMO_COACH, DEMO_PRACTICE, DEMO_SCENARIOS, DEMO_SCENARIO_QUESTIONS, DEMO_SIGNS, type DemoQuestion } from '@/lib/demo';
 import { completedDemoTabs, DEMO_COMPLETION_KEY, demoProgress, demoResults, untriedDemoTabs, type DemoTab, type ScoredDemoTab } from '@/lib/demo-results';
@@ -118,7 +117,7 @@ function DemoPage() {
       <h1 className="mt-6 font-display text-3xl font-bold sm:text-5xl">Try Drivable, <span className="hero-serif-gradient">make the call.</span></h1>
       <p className="mt-4 text-muted-foreground">Demo · No account needed</p>
       <Tabs value={active} onValueChange={value => {if(value in labels)setActive(value as DemoTab);}} className="mt-8">
-        <TabsList aria-label="Demo features" className={DEMO_TAB_LIST}>{(Object.keys(labels) as DemoTab[]).map(tab => <TabsTrigger key={tab} value={tab} className={DEMO_TAB}>{labels[tab]}{tab === 'simulation' && <BetaBadge />}{completed.includes(tab) && <Check aria-label="Completed" className="size-3.5 shrink-0 text-success" />}</TabsTrigger>)}</TabsList>
+        <TabsList aria-label="Demo features" className={DEMO_TAB_LIST}>{(Object.keys(labels) as DemoTab[]).map(tab => <TabsTrigger key={tab} value={tab} className={DEMO_TAB}>{labels[tab]}{completed.includes(tab) && <Check aria-label="Completed" className="size-3.5 shrink-0 text-success" />}</TabsTrigger>)}</TabsList>
         {(['practice','signs','simulation'] as const).map(t => <TabsContent key={t} value={t} className={`mt-3 ${DEMO_CARD}`}><SequenceDemo {...props(t)} /></TabsContent>)}
         <TabsContent value="coach" className={`mt-3 ${DEMO_CARD}`}><CoachDemo {...props('coach')} /></TabsContent>
         <TabsContent value="progress" className={`mt-3 ${DEMO_CARD}`}><ProgressDemo completed={completed} records={records} onTab={setActive} /></TabsContent>

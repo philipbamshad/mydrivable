@@ -21,7 +21,6 @@ import { attemptAccess, simulationHistoryStats, type StudyAttempt } from "@/lib/
 import { RestrictedProBadge } from "@/components/dashboard/RestrictedProBadge";
 import { AttemptLock } from "@/components/dashboard/AttemptLock";
 import { RecentResultsCard, type RecentResultRow } from "@/components/dashboard/RecentResultsCard";
-import { BetaBadge } from "@/components/marketing/BetaBadge";
 import { useUserProfile } from "@/lib/user-profile";
 import { StudyPageHeader } from "@/components/dashboard/StudyPageHeader";
 
@@ -223,7 +222,7 @@ function SimulationPage() {
   return (
     <div ref={scroller} className={cn("h-full min-h-0 bg-secondary/40 text-foreground", active ? "overflow-hidden" : "overflow-y-auto overscroll-contain")} style={tabGlowStyle} aria-label="Driving Test Simulation">
       <div className={cn("mx-auto flex w-full max-w-[960px] flex-col pb-8", active ? "h-full min-h-0" : "min-h-full")}>
-        <StudyPageHeader title={<>Driving Test Simulation <BetaBadge /></>} subtitle="Simulations are in beta. More scenarios are coming soon." isPro={isPro} onUpgrade={openCheckout} actions={phase !== "ready" ? <Button variant="ghost" onClick={exit} className="h-8 shrink-0 px-0 text-xs text-muted-foreground"><ArrowLeft /><span className="sm:hidden">Exit</span><span className="hidden sm:inline">Exit simulation</span></Button> : null} />
+        <StudyPageHeader title="Driving Test Simulation" isPro={isPro} onUpgrade={openCheckout} actions={phase !== "ready" ? <Button variant="ghost" onClick={exit} className="h-8 shrink-0 px-0 text-xs text-muted-foreground"><ArrowLeft /><span className="sm:hidden">Exit</span><span className="hidden sm:inline">Exit simulation</span></Button> : null} />
         <div className={cn("flex flex-col px-4 md:px-8", active && "flex-1 min-h-0")}>
         {phase === "ready" ? (
           <div className="mt-8 w-full space-y-4">

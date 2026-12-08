@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BetaBadge } from "./BetaBadge";
 import { CoachChat, DEMO_CARD, DEMO_TAB, DEMO_TAB_LIST, QuestionCard, ScenarioPlayer } from "@/components/demo/DemoPlayers";
 import { DEMO_COACH, DEMO_SCENARIOS, type DemoQuestion } from "@/lib/demo";
 
@@ -23,7 +22,7 @@ export function ProductPreview() {
   const sim = DEMO_SCENARIOS[0];
   return <div className="relative mx-auto mt-4 w-full max-w-lg" onPointerDown={() => setManual(true)} onFocusCapture={() => setManual(true)}>
     <Tabs value={active} onValueChange={value => { setActive(value); setManual(true); }}>
-      <TabsList aria-label="Product preview" className={DEMO_TAB_LIST}><TabsTrigger value="simulation" className={DEMO_TAB}>Driving Sim <BetaBadge /></TabsTrigger><TabsTrigger value="practice" className={DEMO_TAB}>Practice Test</TabsTrigger><TabsTrigger value="coach" className={DEMO_TAB}>AI Coach</TabsTrigger></TabsList>
+      <TabsList aria-label="Product preview" className={DEMO_TAB_LIST}><TabsTrigger value="simulation" className={DEMO_TAB}>Driving Sim</TabsTrigger><TabsTrigger value="practice" className={DEMO_TAB}>Practice Test</TabsTrigger><TabsTrigger value="coach" className={DEMO_TAB}>AI Coach</TabsTrigger></TabsList>
       <div className="marketing-product-preview mt-3" role="tabpanel" aria-label={active === "simulation" ? "Driving Sim preview" : active === "practice" ? "Practice Test preview" : "AI Coach preview"}>
         <div key={active} className={`marketing-preview-fade ${DEMO_CARD}`}>
           {active === "simulation" && sim ? <ScenarioPlayer scenario={sim} onAnswer={answer("simulation")} /> : active === "practice" ? <QuestionCard question={PRACTICE} chosen={answers["practice"]} onAnswer={answer("practice")} /> : <CoachChat question={DEMO_COACH} chosen={answers["coach"]} onAnswer={answer("coach")} />}

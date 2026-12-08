@@ -42,7 +42,7 @@ function TermsPage() {
         </p>
       </LegalSection>
       <LegalSection heading="6. Purchases">
-        <p>Free Pass includes one 10-question quiz per topic, one 15-question sample exam, three AI Coach questions per local day and one Driving Test Sim run (Beta). Missed-question review and a study plan are Pro only. Existing progress and scores are retained when limits change.</p>
+        <p>Free Pass includes one 10-question quiz per topic, one 15-question sample exam, three AI Coach questions per local day and one Driving Test Sim run. Missed-question review and a study plan are Pro only. Existing progress and scores are retained when limits change.</p>
         <p>
           The Drivable Pro Pass is a one-time $24 purchase that unlocks unlimited access for the life of the Service. The
           price shown at checkout is the full amount; there are no subscriptions or recurring charges. All sales are final,

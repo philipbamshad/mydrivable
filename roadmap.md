@@ -214,3 +214,6 @@
 - [x] Install only the confirmed base pixel after explicit Marketing acceptance; no noscript bypass.
 - [x] Extend existing consent and notices, retaining refusals and separate Analytics choices.
 - [x] Test no-choice, rejection, acceptance, withdrawal and cross-tab privacy gates; record receipt limits.
+
+# Ten new sim scenarios, Beta removal, reviewer name
+- [x] Add all 10 new single-decision scenarios (clips hold their final frame); remove every Driving Sim Beta label; rename Hannah B. to Julian S.
